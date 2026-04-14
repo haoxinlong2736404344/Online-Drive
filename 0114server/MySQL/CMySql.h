@@ -19,7 +19,8 @@ public:
    
     //更新：删除、插入、修改
     bool  UpdateMySql(const char* szSql);
- 
+    unsigned long long lastInsertId() const;
+
 private:
     MYSQL *sock;   
 	MYSQL_RES *results;   

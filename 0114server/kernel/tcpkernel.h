@@ -1,9 +1,12 @@
 #ifndef TCPKERNEL_H
 #define TCPKERNEL_H
+
 #include "Ikernel.h"
 #include"tcpserver/tcpserver.h"
 #include"MySQL/CMySql.h"
-#include"Packef.h"
+#include<unordered_map>
+#include<mutex>
+#include<string>
 
 struct STRU_FILEINFO{
     FILE *m_pfile;
@@ -39,13 +42,23 @@ public:
     void getfilelistrq(SOCKET sock,const char *szbuf);
     void uploadfilelistrq(SOCKET sock,const char *szbuf);
     void uploadfileblockrq(SOCKET sock,const char *szbuf);
+    void searchfilerq(SOCKET sock,const char *szbuf);
+    void deletefilerq(SOCKET sock,const char *szbuf);
+    void downloadfileinforq(SOCKET sock,const char *szbuf);
+    void downloadfileblockrq(SOCKET sock,const char *szbuf);
+    void sharefilerq(SOCKET sock,const char *szbuf);
+    void getfilerq(SOCKET sock,const char *szbuf);
 
 private:
+    std::string makeShareCode();
     INet* m_pserver;
     CMySql* m_psql;
     static IKernel *m_pkernel;
     char m_szSystemPath[260];
     std::list<STRU_FILEINFO*> m_lstFileInfo;
+    std::unordered_map<std::string, long long> m_mapShareCodeToFileId;
+    std::unordered_map<std::string, long long> m_mapShareCodeOwner;
+    std::mutex m_shareMutex;
 };
 
 #endif // TCPKERNEL_H

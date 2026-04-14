@@ -39,8 +39,28 @@ void TCPkernel::dealData(const char *szbuf)
         break;
     case _default_protocol_getfilelist_rs:
         emit signal_getfilelistrs((STRU_GETFILELISTRS*)szbuf);
+        break;
     case _default_protocol_uploadfileinfo_rs:
         emit signal_uploadfileinfors((STRU_UPLOADFILEINFORS*)szbuf);
+        break;
+    case _default_protocol_searchfile_rs:
+        emit signal_getfilelistrs((STRU_GETFILELISTRS*)szbuf);
+        break;
+    case _default_protocol_deletefile_rs:
+        emit signal_deletefilers((STRU_DELETEFILERS*)szbuf);
+        break;
+    case _default_protocol_downloadfileinfo_rs:
+        emit signal_downloadfileinfors((STRU_DOWNLOADFILEINFORS*)szbuf);
+        break;
+    case _default_protocol_downloadfileblock_rs:
+        emit signal_downloadfileblockrs((STRU_DOWNLOADFILEBLOCKRS*)szbuf);
+        break;
+    case _default_protocol_sharefile_rs:
+        emit signal_sharefilers((STRU_SHAREFILERS*)szbuf);
+        break;
+    case _default_protocol_getfile_rs:
+        emit signal_getfilers((STRU_GETFILERS*)szbuf);
+        break;
     default:
         break;
     }

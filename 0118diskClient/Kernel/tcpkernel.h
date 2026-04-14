@@ -1,10 +1,10 @@
 #ifndef TCPKERNEL_H
 #define TCPKERNEL_H
 
+#include"Pakef.h"
 #include <QObject>
 #include"IKernel.h"
 #include"tcpclient/tcpclient.h"
-#include"Pakef.h"
 
 class TCPkernel : public QObject,public IKernel
 {
@@ -23,6 +23,11 @@ signals:
     void signal_loginrs(STRU_LOGINRS*);
     void signal_getfilelistrs(STRU_GETFILELISTRS*);
     void signal_uploadfileinfors(STRU_UPLOADFILEINFORS*);
+    void signal_deletefilers(STRU_DELETEFILERS*);
+    void signal_downloadfileinfors(STRU_DOWNLOADFILEINFORS*);
+    void signal_downloadfileblockrs(STRU_DOWNLOADFILEBLOCKRS*);
+    void signal_sharefilers(STRU_SHAREFILERS*);
+    void signal_getfilers(STRU_GETFILERS*);
 
 private:
     INet* m_pNet;

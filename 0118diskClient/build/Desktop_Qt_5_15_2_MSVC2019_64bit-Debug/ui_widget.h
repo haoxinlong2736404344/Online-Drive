@@ -44,13 +44,11 @@ public:
         tableWidget->setHorizontalHeaderItem(1, __qtablewidgetitem1);
         QTableWidgetItem *__qtablewidgetitem2 = new QTableWidgetItem();
         tableWidget->setHorizontalHeaderItem(2, __qtablewidgetitem2);
-        if (tableWidget->rowCount() < 200)
-            tableWidget->setRowCount(200);
         tableWidget->setObjectName(QString::fromUtf8("tableWidget"));
         tableWidget->setGeometry(QRect(220, 50, 361, 371));
         tableWidget->setSelectionMode(QAbstractItemView::SelectionMode::SingleSelection);
-        tableWidget->setSelectionBehavior(QAbstractItemView::SelectionBehavior::SelectColumns);
-        tableWidget->setRowCount(200);
+        tableWidget->setSelectionBehavior(QAbstractItemView::SelectionBehavior::SelectRows);
+        tableWidget->setRowCount(0);
         pushButton = new QPushButton(Widget);
         pushButton->setObjectName(QString::fromUtf8("pushButton"));
         pushButton->setGeometry(QRect(70, 80, 101, 31));
@@ -77,7 +75,7 @@ public:
 
     void retranslateUi(QWidget *Widget)
     {
-        Widget->setWindowTitle(QCoreApplication::translate("Widget", "Widget", nullptr));
+        Widget->setWindowTitle(QCoreApplication::translate("Widget", "\346\210\221\347\232\204\344\272\221\347\233\230", nullptr));
         QTableWidgetItem *___qtablewidgetitem = tableWidget->horizontalHeaderItem(0);
         ___qtablewidgetitem->setText(QCoreApplication::translate("Widget", "\346\226\207\344\273\266\345\220\215", nullptr));
         QTableWidgetItem *___qtablewidgetitem1 = tableWidget->horizontalHeaderItem(1);
